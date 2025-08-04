@@ -263,3 +263,4 @@ DataAlgFORGEANT.root
 .claude/
 .codex/
 .aider.*
+*.pyc
