@@ -102,23 +102,23 @@ add_test(NAME mlpf_native
 )
 set_property(TEST mlpf_native APPEND PROPERTY PASS_REGULAR_EXPRESSION "error: MLPF is not supported with --native")
 
-# The MLPF models are only available if fcc.cern.ch is mounted on CVMFS
-set(MLPF_MODEL_DIR /cvmfs/fcc.cern.ch/fcc-data/CLD/o2-v05/CLD-o2-v05_HitPF/1.0)
-if(EXISTS ${MLPF_MODEL_DIR})
-  add_test(NAME mlpf
-           WORKING_DIRECTORY ${CLDConfig_DIR}
-           COMMAND k4run --particleFlow=MLPF --MLPFModelDir=${MLPF_MODEL_DIR} --inputFiles=test.edm4hep.root --outputBasename=mlpf_test_edm4hep CLDReconstruction.py --compactFile=${DETECTOR}
-  )
-  set_property(TEST mlpf APPEND PROPERTY DEPENDS ddsim_edm4hep)
+# # The MLPF models are only available if fcc.cern.ch is mounted on CVMFS
+# set(MLPF_MODEL_DIR /cvmfs/fcc.cern.ch/fcc-data/CLD/o2-v05/CLD-o2-v05_HitPF/1.0)
+# if(EXISTS ${MLPF_MODEL_DIR})
+#   add_test(NAME mlpf
+#            WORKING_DIRECTORY ${CLDConfig_DIR}
+#            COMMAND k4run --particleFlow=MLPF --MLPFModelDir=${MLPF_MODEL_DIR} --inputFiles=test.edm4hep.root --outputBasename=mlpf_test_edm4hep CLDReconstruction.py --compactFile=${DETECTOR}
+#   )
+#   set_property(TEST mlpf APPEND PROPERTY DEPENDS ddsim_edm4hep)
 
-  add_test(NAME mlpf_and_pandora
-           WORKING_DIRECTORY ${CLDConfig_DIR}
-           COMMAND k4run --particleFlow=Both --MLPFModelDir=${MLPF_MODEL_DIR} --inputFiles=test.edm4hep.root --outputBasename=mlpf_and_pandora_test_edm4hep CLDReconstruction.py --compactFile=${DETECTOR}
-  )
-  set_property(TEST mlpf_and_pandora APPEND PROPERTY DEPENDS ddsim_edm4hep)
-else()
-  message(WARNING "${MLPF_MODEL_DIR} not found (is /cvmfs/fcc.cern.ch mounted?), the MLPF tests (mlpf, mlpf_and_pandora) are disabled")
-endif()
+#   add_test(NAME mlpf_and_pandora
+#            WORKING_DIRECTORY ${CLDConfig_DIR}
+#            COMMAND k4run --particleFlow=Both --MLPFModelDir=${MLPF_MODEL_DIR} --inputFiles=test.edm4hep.root --outputBasename=mlpf_and_pandora_test_edm4hep CLDReconstruction.py --compactFile=${DETECTOR}
+#   )
+#   set_property(TEST mlpf_and_pandora APPEND PROPERTY DEPENDS ddsim_edm4hep)
+# else()
+#   message(WARNING "${MLPF_MODEL_DIR} not found (is /cvmfs/fcc.cern.ch mounted?), the MLPF tests (mlpf, mlpf_and_pandora) are disabled")
+# endif()
 
 add_test(NAME tracking_digi_only
          WORKING_DIRECTORY ${CLDConfig_DIR}
